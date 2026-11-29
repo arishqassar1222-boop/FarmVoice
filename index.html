@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1f4d2b">
+  <title>FarmVoice</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-state="idle">
+  <main class="app">
+    <header class="top">
+      <div class="brand">
+        <svg class="logo" viewBox="0 0 48 48" aria-hidden="true">
+          <circle cx="24" cy="24" r="24" fill="#1f4d2b"/>
+          <path d="M24 38V22" stroke="#fbf8f1" stroke-width="3" stroke-linecap="round"/>
+          <path d="M24 24c0-7-5-10-11-10 0 7 4 10 11 10z" fill="#9bd08a"/>
+          <path d="M24 20c0-6 4-9 10-9 0 6-4 9-10 9z" fill="#e0a526"/>
+        </svg>
+        <span class="name">FarmVoice</span>
+      </div>
+      <label class="lang">
+        <span class="sr-only">Language</span>
+        <select id="language" aria-label="Language"></select>
+      </label>
+    </header>
+
+    <section class="stage">
+      <p id="status" class="status" aria-live="polite"></p>
+      <button id="mic" class="mic" aria-label="Microphone">
+        <span class="ring"></span><span class="ring r2"></span>
+        <svg viewBox="0 0 24 24" class="mic-icon" aria-hidden="true">
+          <rect x="9" y="3" width="6" height="12" rx="3" fill="currentColor"/>
+          <path d="M5 11a7 7 0 0 0 14 0M12 18v3" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>
+        </svg>
+      </button>
+      <p id="message" class="message" role="alert" hidden></p>
+    </section>
+
+    <section id="answerBox" class="answer" hidden>
+      <p id="question" class="question"></p>
+      <p id="answer" class="answer-text"></p>
+      <p id="badge" class="badge"></p>
+      <p id="expert" class="expert"></p>
+      <div class="actions">
+        <button id="repeat" class="btn"></button>
+        <button id="again" class="btn btn-light"></button>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/languages.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
