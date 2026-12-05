@@ -18,3 +18,12 @@ No exact pesticide doses, no yield or profit promises, no certain diagnosis. Ser
 
 ## Social impact
 Many farmers cannot read or type easily. Voice in their own language makes useful information accessible.
+
+## Run with Docker
+
+    docker compose up --build
+
+Then open http://localhost:3000
+
+No API key is needed to start the app. Without a key it shows clearly labelled demo answers.
+To get real AI answers, set GEMINI_API_KEY (see .env.example). The key stays on the server only.
