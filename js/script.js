@@ -6,6 +6,7 @@ let langId = localStorage.getItem('fv_lang') || 'hi';
 let lastAnswer = '';
 let recognition = null;
 let state = 'idle';
+let history = []; // pichhle sawal-jawab (memory), sirf browser me, refresh par khatam
 
 const lang = () => LANGUAGES.find((l) => l.id === langId) || LANGUAGES[0];
 const t = (k) => (UI_TEXT[langId] && UI_TEXT[langId][k]) || UI_TEXT.en[k];
@@ -86,13 +87,15 @@ async function ask(question) {
     const res = await fetch('/api/ask', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ question, language: lang().english }),
+      body: JSON.stringify({ question, language: lang().english, history }),
       signal: ctrl.signal
     });
     clearTimeout(timer);
     if (!res.ok) throw new Error('backend not ready');
     const data = await res.json();
     answer = data.answer; mode = 'ai';
+    history.push({ q: question, a: answer });
+    if (history.length > 4) history.shift();
   } catch (e) {
     answer = demoAnswer(question); // backend nahi mila -> demo mode
   }
@@ -149,6 +152,7 @@ function init() {
     localStorage.setItem('fv_lang', langId);
     document.documentElement.lang = lang().code;
     document.documentElement.dir = langId === 'ur' ? 'rtl' : 'ltr';
+    history = []; // bhasha badli to nayi baat
     showMessage('');
     $('answerBox').hidden = true;
     setState('idle');
